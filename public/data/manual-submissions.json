@@ -79,5 +79,140 @@
     "s": 55,
     "st": 1,
     "pf": "Lets AI assistants find available empty-leg flights, inspect flight details and estimate charters via a remote MCP endpoint."
+  },
+  {
+    "n": "surveysparrow-mcp",
+    "o": "surveysparrow",
+    "d": "Official hosted SurveySparrow MCP connection for survey creation, publishing, sharing, responses and analysis. Requires per-user SurveySparrow OAuth authorization.",
+    "c": "marketing_automation",
+    "s": 53,
+    "st": 0,
+    "pf": "Lets authorized AI assistants manage surveys and inspect response data through SurveySparrow's hosted Streamable HTTP MCP."
+  },
+  {
+    "n": "flashcrafter-growth-briefs",
+    "o": "FlashCrafter",
+    "d": "Private hosted Growth Briefs MCP for authorized local-business market, competitor, online visibility and reputation research. Requires a FlashCrafter account and approved business access; hosted server source is not public.",
+    "c": "analytics_sales",
+    "s": 48,
+    "st": 0,
+    "pf": "Lets authorized users access and review their private FlashCrafter local-business growth research in an MCP client."
+  },
+  {
+    "n": "folklore-mcp",
+    "o": "helena-bioinformatics",
+    "d": "Helena Bioinformatics MCP for public GRCh38 germline variant evidence and ACMG/AMP classification, gene reference profiles, gene–disease associations and scientific literature. The public tools require no account or API key. Results require qualified professional review and are not diagnostic or treatment advice.",
+    "c": "bioinformatics",
+    "s": 55,
+    "st": 0,
+    "pf": "Supports research into public germline variant evidence, gene profiles, gene–disease associations and biomedical literature."
+  },
+  {
+    "n": "mcp",
+    "o": "arcmira",
+    "d": "Arcmira: YouTube Transcript Search. Official remote Arcmira MCP for YouTube and podcast transcript search, timestamped quotations, entity mentions, sponsors and monitoring. Sign-in via OAuth or a user-provided API key; some operations consume credits.",
+    "c": "web_search",
+    "s": 67,
+    "st": 84,
+    "pf": "Lets AI agents search and investigate indexed video and podcast transcripts with source attribution through an account-scoped MCP connection."
+  },
+  {
+    "n": "stivio-mcp",
+    "o": "stivio",
+    "d": "Hosted Stivio MCP for comparing video models, quoting generation costs, uploading images and generating or tracking AI videos. Generation spends user credits and requires a personal Bearer key; the /mcp web page is documentation, not the MCP endpoint.",
+    "c": "video",
+    "s": 50,
+    "st": 0,
+    "pf": "Lets authenticated AI clients create image-to-video and text-to-video outputs after reviewing generation cost and authorizing use of credits."
+  },
+  {
+    "n": "superdirector-mcp",
+    "o": "superdirector",
+    "d": "Hosted OAuth MCP offering Instagram and TikTok profile research, Brand DNA, competitor discovery, content ideas and production briefs. Read/status tools may be free; other workflows depend on credits or plan permissions.",
+    "c": "social_media",
+    "s": 53,
+    "st": 0,
+    "pf": "Lets authorized AI assistants conduct social-video brand research and generate content briefs through a remote OAuth MCP connection."
+  },
+  {
+    "n": "deals",
+    "o": "vouchernaut",
+    "d": "Public read-only UK shopping MCP for discount codes, price drops, phones and SIM deals, local events, airport parking and software comparisons. No account needed; some shopping links may earn affiliate commissions.",
+    "c": "storefronts",
+    "s": 53,
+    "st": 0,
+    "pf": "Lets AI clients look up UK deals and prices through Vouchernaut's public Streamable HTTP endpoint."
+  },
+  {
+    "n": "lemlist-plugin",
+    "o": "l3mpire",
+    "d": "lemlist. Official hosted lemlist MCP for sales outreach campaigns, lead research, campaign reporting and sending-domain health. Supports OAuth or an API key. Some actions send outreach or consume credits.",
+    "c": "marketing_automation",
+    "s": 55,
+    "st": 0,
+    "pf": "Lets authorized AI clients work with lemlist campaigns, leads, reports and deliverability."
+  },
+  {
+    "n": "siftingio-mcp",
+    "o": "SiftingIO",
+    "d": "SiftingIO Market Data MCP. Open-source local TypeScript MCP for live prices, historical OHLCV, fundamentals and market hours. The local server needs a SiftingIO API key. A separate hosted connector uses OAuth and offers a smaller read-only toolset.",
+    "c": "trading",
+    "s": 55,
+    "st": 0,
+    "pf": "Exposes read-only SiftingIO market data to AI assistants; does not place trades."
+  },
+  {
+    "n": "flashdata-mcp",
+    "o": "flashdatadev",
+    "d": "FlashData MCP. FlashData's MCP provides Google Search results and YouTube metadata, available transcripts and media delivery. Hosted Streamable HTTP supports an API key or OAuth in compatible clients; local stdio is also documented. Data calls may consume credits.",
+    "c": "web_search",
+    "s": 55,
+    "st": 0,
+    "pf": "Retrieves structured search and media data for connected AI clients."
+  },
+  {
+    "n": "mcp",
+    "o": "copydottop",
+    "d": "copy.top. Read-only hosted MCP for public crypto trader activity, token signals, leaderboards and alerts. Basic access does not require an API key. It does not execute trades.",
+    "c": "crypto",
+    "s": 55,
+    "st": 0,
+    "pf": "Looks up crypto trader activity and market signals through a remote read-only connection."
+  },
+  {
+    "n": "agentseo-mcp",
+    "o": "AgentSEO-dev",
+    "d": "AgentSEO. Hosted Streamable HTTP MCP for keyword research, search results, rank tracking, backlinks, and AI search visibility. Tool discovery is public; running SEO tools requires an API key and can consume credits.",
+    "c": "marketing_automation",
+    "s": 55,
+    "st": 0,
+    "pf": "Runs SEO research and visibility checks through the AgentSEO API."
+  },
+  {
+    "n": "imagesvg",
+    "o": "imagesvg",
+    "d": "ImageSVG. Hosted OAuth MCP that opens a panel in ChatGPT to convert raster images such as logos and illustrations to downloadable SVGs. Conversion is started by the user in the panel.",
+    "c": "file_conversion",
+    "s": 55,
+    "st": 0,
+    "pf": "Opens an interactive raster-to-SVG conversion panel in ChatGPT."
+  },
+  {
+    "n": "repostit",
+    "o": "repostit",
+    "d": "Repostit. Documented hosted OAuth MCP for social drafts, scheduling, publishing workflows and delivery checks. Authorized write actions can publish to connected accounts. SafeMCP has not run an end-to-end test.",
+    "c": "social_media",
+    "s": 55,
+    "st": 0,
+    "pf": "Manages social drafts, workflows and publishing status for a connected Repostit account."
+  },
+  {
+    "n": "omophub-mcp",
+    "o": "OMOPHub",
+    "d": "OMOPHub MCP Server. MCP for searching OHDSI OMOP medical vocabularies, mapping concepts across coding systems and navigating terminology hierarchies. The hosted endpoint supports OAuth; API-key and local stdio options are documented separately.",
+    "c": "medical_records",
+    "s": 58,
+    "st": 2,
+    "pf": "Lets AI clients search and map standardized medical terminology; it does not provide clinical advice."
   }
 ]
