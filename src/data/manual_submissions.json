@@ -238,8 +238,8 @@
     "repo_url": "https://github.com/helena-bioinformatics/folklore-mcp",
     "website_url": "https://folklore.helena.bio",
     "endpoint_url": "https://api.helena.bio/folklore/v1/mcp",
-    "description": "Official public, read-only Helena Folklore MCP for GRCh38 germline variant evidence, ACMG/AMP explanations, gene-disease research and biomedical literature. Not a diagnostic or patient-specific clinical service.",
-    "primary_function": "Lets AI clients research public germline variant evidence and related literature; professional review is required for clinical interpretation.",
+    "description": "Helena Bioinformatics MCP for public GRCh38 germline variant evidence and ACMG/AMP classification, gene reference profiles, gene–disease associations and scientific literature. The public tools require no account or API key. Results require qualified professional review and are not diagnostic or treatment advice.",
+    "primary_function": "Supports research into public germline variant evidence, gene profiles, gene–disease associations and biomedical literature.",
     "mcp_confidence": 10,
     "mcp_category": "bioinformatics",
     "mcp_tags": "bioinformatics,genomics,variant_interpretation,acmg,literature,remote,read_only",
@@ -251,7 +251,14 @@
     "is_mcp_server": true,
     "is_list_or_tutorial": false,
     "is_sdk_or_framework": false,
-    "recommended_score": 55
+    "recommended_score": 55,
+    "curated_copy": true,
+    "documentation_links": [
+      {
+        "label": "MCP setup",
+        "url": "https://folklore.helena.bio/integrations/mcp"
+      }
+    ]
   },
   {
     "name": "mcp",
@@ -272,7 +279,18 @@
     "is_mcp_server": true,
     "is_list_or_tutorial": false,
     "is_sdk_or_framework": false,
-    "recommended_score": 67
+    "recommended_score": 67,
+    "display_title": "Arcmira: YouTube Transcript Search",
+    "documentation_links": [
+      {
+        "label": "API documentation",
+        "url": "https://arcmira.com/docs"
+      },
+      {
+        "label": "MCP setup",
+        "url": "https://arcmira.com/docs/mcp-server"
+      }
+    ]
   },
   {
     "name": "stivio-mcp",
@@ -336,5 +354,219 @@
     "is_list_or_tutorial": false,
     "is_sdk_or_framework": false,
     "recommended_score": 53
+  },
+  {
+    "name": "lemlist-plugin",
+    "owner": "l3mpire",
+    "repo_url": "https://github.com/l3mpire/lemlist-plugin",
+    "website_url": "https://www.lemlist.com",
+    "endpoint_url": "https://app.lemlist.com/mcp",
+    "display_title": "lemlist",
+    "description": "Official hosted lemlist MCP for sales outreach campaigns, lead research, campaign reporting and sending-domain health. Supports OAuth or an API key. Some actions send outreach or consume credits.",
+    "primary_function": "Lets authorized AI clients work with lemlist campaigns, leads, reports and deliverability.",
+    "stars": null,
+    "forks": null,
+    "runtime": "remote",
+    "sources": "manual_submission",
+    "is_mcp_server": true,
+    "mcp_confidence": 10,
+    "mcp_category": "marketing_automation",
+    "mcp_tags": "marketing_automation,sales_outreach,oauth,remote",
+    "is_list_or_tutorial": false,
+    "is_sdk_or_framework": false,
+    "requires_api_key": false,
+    "recommended_score": 55,
+    "documentation_links": [
+      {
+        "label": "MCP setup",
+        "url": "https://help.lemlist.com/en/articles/13728466-set-up-the-lemlist-mcp-server-in-your-llm-client-oauth-or-api-key"
+      }
+    ]
+  },
+  {
+    "name": "siftingio-mcp",
+    "owner": "SiftingIO",
+    "repo_url": "https://github.com/SiftingIO/siftingio-mcp",
+    "website_url": "https://sifting.io",
+    "display_title": "SiftingIO Market Data MCP",
+    "description": "Open-source local TypeScript MCP for live prices, historical OHLCV, fundamentals and market hours. The local server needs a SiftingIO API key. A separate hosted connector uses OAuth and offers a smaller read-only toolset.",
+    "primary_function": "Exposes read-only SiftingIO market data to AI assistants; does not place trades.",
+    "stars": null,
+    "forks": null,
+    "runtime": "typescript",
+    "sources": "manual_submission",
+    "is_mcp_server": true,
+    "mcp_confidence": 10,
+    "mcp_category": "trading",
+    "mcp_tags": "trading,market_data,read_only,typescript,stdio",
+    "is_list_or_tutorial": false,
+    "is_sdk_or_framework": false,
+    "requires_api_key": true,
+    "recommended_score": 55,
+    "documentation_links": [
+      {
+        "label": "Local and hosted setup",
+        "url": "https://sifting.io/integrations/mcp"
+      }
+    ]
+  },
+  {
+    "name": "flashdata-mcp",
+    "owner": "flashdatadev",
+    "repo_url": "https://github.com/flashdatadev/flashdata-mcp",
+    "website_url": "https://flashdata.dev",
+    "endpoint_url": "https://data.flashdata.dev/mcp",
+    "display_title": "FlashData MCP",
+    "description": "FlashData's MCP provides Google Search results and YouTube metadata, available transcripts and media delivery. Hosted Streamable HTTP supports an API key or OAuth in compatible clients; local stdio is also documented. Data calls may consume credits.",
+    "primary_function": "Retrieves structured search and media data for connected AI clients.",
+    "stars": null,
+    "forks": null,
+    "runtime": "remote",
+    "sources": "manual_submission",
+    "is_mcp_server": true,
+    "mcp_confidence": 10,
+    "mcp_category": "web_search",
+    "mcp_tags": "web_search,youtube,transcripts,oauth,remote",
+    "is_list_or_tutorial": false,
+    "is_sdk_or_framework": false,
+    "requires_api_key": false,
+    "recommended_score": 55,
+    "documentation_links": [
+      {
+        "label": "MCP setup",
+        "url": "https://flashdata.dev/docs/integrations/mcp-clients"
+      }
+    ]
+  },
+  {
+    "name": "mcp",
+    "owner": "copydottop",
+    "repo_url": "https://github.com/copydottop/mcp",
+    "website_url": "https://copy.top",
+    "endpoint_url": "https://copy.top/mcp",
+    "display_title": "copy.top",
+    "description": "Read-only hosted MCP for public crypto trader activity, token signals, leaderboards and alerts. Basic access does not require an API key. It does not execute trades.",
+    "primary_function": "Looks up crypto trader activity and market signals through a remote read-only connection.",
+    "stars": null,
+    "forks": null,
+    "runtime": "remote",
+    "sources": "manual_submission",
+    "is_mcp_server": true,
+    "mcp_confidence": 10,
+    "mcp_category": "crypto",
+    "mcp_tags": "crypto,market_data,read_only,remote",
+    "is_list_or_tutorial": false,
+    "is_sdk_or_framework": false,
+    "requires_api_key": false,
+    "recommended_score": 55,
+    "documentation_links": [
+      {
+        "label": "MCP setup",
+        "url": "https://github.com/copydottop/mcp#connect"
+      }
+    ]
+  },
+  {
+    "name": "agentseo-mcp",
+    "owner": "AgentSEO-dev",
+    "repo_url": "https://github.com/AgentSEO-dev/agentseo-clients",
+    "website_url": "https://www.agentseo.dev/seo-mcp-server",
+    "endpoint_url": "https://www.agentseo.dev/mcp",
+    "display_title": "AgentSEO",
+    "description": "Hosted Streamable HTTP MCP for keyword research, search results, rank tracking, backlinks, and AI search visibility. Tool discovery is public; running SEO tools requires an API key and can consume credits.",
+    "primary_function": "Runs SEO research and visibility checks through the AgentSEO API.",
+    "stars": null,
+    "forks": null,
+    "runtime": "remote",
+    "sources": "manual_submission",
+    "is_mcp_server": true,
+    "mcp_confidence": 10,
+    "mcp_category": "marketing_automation",
+    "mcp_tags": "marketing_automation,seo,analytics,remote",
+    "is_list_or_tutorial": false,
+    "is_sdk_or_framework": false,
+    "requires_api_key": true,
+    "recommended_score": 55,
+    "documentation_links": [
+      {
+        "label": "Hosted MCP setup",
+        "url": "https://www.agentseo.dev/docs/sdks#hosted-mcp"
+      }
+    ]
+  },
+  {
+    "name": "imagesvg",
+    "owner": "imagesvg",
+    "repo_url": "https://imagesvg.com/en/developers",
+    "website_url": "https://imagesvg.com/en/",
+    "endpoint_url": "https://imagesvg.com/mcp",
+    "display_title": "ImageSVG",
+    "description": "Hosted OAuth MCP that opens a panel in ChatGPT to convert raster images such as logos and illustrations to downloadable SVGs. Conversion is started by the user in the panel.",
+    "primary_function": "Opens an interactive raster-to-SVG conversion panel in ChatGPT.",
+    "stars": null,
+    "forks": null,
+    "runtime": "remote",
+    "sources": "manual_submission",
+    "is_mcp_server": true,
+    "mcp_confidence": 10,
+    "mcp_category": "file_conversion",
+    "mcp_tags": "file_conversion,svg,image_vectorization,oauth,remote",
+    "is_list_or_tutorial": false,
+    "is_sdk_or_framework": false,
+    "requires_api_key": false,
+    "recommended_score": 55,
+    "documentation_links": []
+  },
+  {
+    "name": "repostit",
+    "owner": "repostit",
+    "repo_url": "https://app.repostit.io/claude-connector.html",
+    "website_url": "https://repostit.io",
+    "endpoint_url": "https://repostit-mcp-cfjcykgqda-uc.a.run.app/mcp/v1.1",
+    "display_title": "Repostit",
+    "description": "Documented hosted OAuth MCP for social drafts, scheduling, publishing workflows and delivery checks. Authorized write actions can publish to connected accounts. SafeMCP has not run an end-to-end test.",
+    "primary_function": "Manages social drafts, workflows and publishing status for a connected Repostit account.",
+    "stars": null,
+    "forks": null,
+    "runtime": "remote",
+    "sources": "manual_submission",
+    "is_mcp_server": true,
+    "mcp_confidence": 10,
+    "mcp_category": "social_media",
+    "mcp_tags": "social_media,publishing,oauth,remote",
+    "is_list_or_tutorial": false,
+    "is_sdk_or_framework": false,
+    "requires_api_key": false,
+    "recommended_score": 55,
+    "documentation_links": []
+  },
+  {
+    "name": "omophub-mcp",
+    "owner": "OMOPHub",
+    "repo_url": "https://github.com/OMOPHub/omophub-mcp",
+    "website_url": "https://omophub.com",
+    "endpoint_url": "https://mcp.omophub.com/mcp",
+    "display_title": "OMOPHub MCP Server",
+    "description": "MCP for searching OHDSI OMOP medical vocabularies, mapping concepts across coding systems and navigating terminology hierarchies. The hosted endpoint supports OAuth; API-key and local stdio options are documented separately.",
+    "primary_function": "Lets AI clients search and map standardized medical terminology; it does not provide clinical advice.",
+    "stars": 2,
+    "forks": 0,
+    "runtime": "remote",
+    "sources": "github_search",
+    "is_mcp_server": true,
+    "mcp_confidence": 10,
+    "mcp_category": "medical_records",
+    "mcp_tags": "medical_records,rag_tools",
+    "is_list_or_tutorial": false,
+    "is_sdk_or_framework": false,
+    "requires_api_key": false,
+    "recommended_score": 58,
+    "documentation_links": [
+      {
+        "label": "MCP setup",
+        "url": "https://github.com/OMOPHub/omophub-mcp#quick-start"
+      }
+    ],
+    "curated_copy": true
   }
 ]

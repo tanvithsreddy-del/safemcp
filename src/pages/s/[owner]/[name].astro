@@ -68,7 +68,7 @@ if (db) {
 }
 
 // Find the manual record regardless of whether D1 already contains a row.
-// Manual entries are authoritative for independently curated website URLs.
+// Manual entries are authoritative for independently curated listing metadata.
 const manualKey = `${owner}/${name}`.toLowerCase();
 const manualEntry = (manualSubmissions as unknown as Server[]).find(
   (s) => `${s.owner}/${s.name}`.toLowerCase() === manualKey
@@ -90,6 +90,19 @@ if (!server) {
     status: 404,
     headers: { "Cache-Control": "public, max-age=60" },
   });
+}
+
+// Apply explicit editorial updates without replacing D1 score or ownership metadata.
+if (manualEntry?.curated_copy === true) {
+  server = {
+    ...server,
+    description: manualEntry.description,
+    primary_function: manualEntry.primary_function,
+    requires_api_key: manualEntry.requires_api_key,
+    ...(typeof manualEntry.endpoint_url === "string" && /^https:\/\//i.test(manualEntry.endpoint_url)
+      ? { endpoint_url: manualEntry.endpoint_url }
+      : {}),
+  };
 }
 
 // Cache hot at the edge for 24h, but let browsers re-check every 5min.
@@ -121,17 +134,36 @@ const databaseWebsite = typeof (server as any).website_url === "string" ? String
 const websiteUrl = curatedWebsite || databaseWebsite;
 const showWebsite = /^https:\/\//i.test(websiteUrl) && websiteUrl !== server.repo_url;
 
+const displayTitle = typeof manualEntry?.display_title === "string" ? manualEntry.display_title.trim() : "";
+const detailTitle = displayTitle || `${server.owner}/${server.name}`;
+type DocumentationLink = { label: string; url: string };
+function isDocumentationLink(candidate: unknown): candidate is DocumentationLink {
+  if (!candidate || typeof candidate !== "object") return false;
+  const { label, url } = candidate as Partial<DocumentationLink>;
+  if (typeof label !== "string" || !label.trim() || typeof url !== "string") return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" && !parsed.username && !parsed.password;
+  } catch {
+    return false;
+  }
+}
+const documentationLinks = Array.isArray(manualEntry?.documentation_links)
+  ? manualEntry.documentation_links.filter(isDocumentationLink)
+  : [];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": `${server.owner}/${server.name}`,
+  "name": detailTitle,
   "description": description,
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": server.runtime || "Cross-platform",
   "url": server.repo_url,
   ...(repoIsGitHub ? { "codeRepository": server.repo_url } : {}),
   "applicationSubCategory": `MCP Server (${server.mcp_category || "uncategorized"})`,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  // A free directory listing does not establish the connector’s price.
+  ...(!displayTitle && { "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }),
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": ((server.recommended_score ?? 0) / 20).toFixed(1),
@@ -140,7 +172,7 @@ const jsonLd = {
   },
 };
 ---
-<Base title={`${server.owner}/${server.name} — SafeMCP`} description={description} jsonLd={jsonLd}>
+<Base title={`${detailTitle} — SafeMCP`} description={description} jsonLd={jsonLd}>
   <p class="muted small">
     <a href="/browse">Browse</a> · <a href={`/category/${server.mcp_category || "unknown"}/`}>{server.mcp_category || "unknown"}</a>
   </p>
@@ -150,7 +182,7 @@ const jsonLd = {
     <div>
       <h1 class="mono repo">
         <a href={server.repo_url} target="_blank" rel="noopener">
-          {server.owner}<span class="dim">/</span>{server.name}
+          {displayTitle ? displayTitle : <>{server.owner}<span class="dim">/</span>{server.name}</>}
         </a>
       </h1>
       <p class="muted small mono" style="margin: 4px 0 0;">
@@ -199,6 +231,14 @@ const jsonLd = {
   <p style="margin: 16px 0;"><a href={server.repo_url} target="_blank" rel="noopener">{repoIsGitHub ? "View on GitHub →" : "Visit website →"}</a></p>
   {showWebsite && (
     <p style="margin: -6px 0 16px;"><a href={websiteUrl} target="_blank" rel="noopener noreferrer">Official website →</a></p>
+  )}
+
+  {documentationLinks.length > 0 && (
+    <ul aria-label="Official documentation">
+      {documentationLinks.map(({ label, url }) => (
+        <li><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>
+      ))}
+    </ul>
   )}
 
   <InstallSnippet server={server} />
